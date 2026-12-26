@@ -1,0 +1,42 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace "com.fkxstudios.boardcraft.pojlib"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.fkxstudios.boardcraft.pojlib"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+        multiDexEnabled true
+        ndk { abiFilters "arm64-v8a" }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation(name: "Pojlib-release", ext: "aar")
+    implementation files("libs/unity-classes.jar", "libs/gson-2.10.1.jar", "libs/guava-29.0-android.jar", "libs/annotation-1.7.1.jar")
+    implementation "androidx.annotation:annotation:1.7.1"
+    implementation "androidx.core:core:1.13.1"
+    implementation "com.google.code.gson:gson:2.12.1"
+    implementation "com.google.guava:guava:31.0.1-jre"
+    implementation "commons-io:commons-io:2.13.0"
+    implementation "commons-codec:commons-codec:1.15"
+    implementation "org.json:json:20220924"
+    implementation "com.github.Mathias-Boulay:android_gamepad_remapper:2.0.3"
+}
